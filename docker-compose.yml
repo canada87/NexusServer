@@ -1,0 +1,13 @@
+services:
+  nexusserver:
+    # Published by the Release workflow; for a local build: docker build -t nexusserver .  and NEXUS_IMAGE=nexusserver
+    image: ${NEXUS_IMAGE:-ghcr.io/canada87/nexusserver:latest}
+    container_name: nexusserver
+    restart: unless-stopped
+    ports:
+      - "${NEXUS_PORT:-8083}:8080"
+    environment:
+      - NEXUS_TOKEN=${NEXUS_TOKEN:?at least 16 characters}
+    volumes:
+      # Local disk, not a network share
+      - ${NEXUS_DATA_DIR:-./data}:/data
